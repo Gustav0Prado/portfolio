@@ -1,19 +1,39 @@
 <template>
-  <nav class="nav" aria-label="Seções">
-    <div class="wrap">
+  <v-toolbar
+    class="nav"
+    height="64"
+    flat
+    tag="nav"
+    aria-label="Seções"
+  >
+    <v-container class="wrap nav-inner" fluid>
       <a class="logo" href="#topo">gustavo do prado</a>
-      <ul class="nav-links">
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#tecnologias">Tecnologias</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </div>
-  </nav>
 
-  <header class="hero" id="topo">
-    <div class="wrap">
-      <img class="photo" src="/assets/Photo.jpeg">
+      <ul class="nav-links">
+        <li v-for="link in links" :key="link.href">
+          <v-btn
+            :href="link.href"
+            class="nav-link"
+            height="40"
+            variant="text"
+            :ripple="false"
+          >
+            {{ link.label }}
+          </v-btn>
+        </li>
+      </ul>
+    </v-container>
+  </v-toolbar>
+
+  <v-sheet class="hero" id="topo" tag="header">
+    <v-container class="wrap hero-inner" fluid>
+      <v-avatar
+        class="photo"
+        rounded="circle"
+        size="clamp(120px, 22vw, 240px)"
+      >
+        <img src="/assets/Photo.jpeg" alt="Foto de Gustavo do Prado" />
+      </v-avatar>
 
       <div>
         <h1>gustavo do prado</h1>
@@ -28,16 +48,55 @@
         </p>
 
         <div class="links">
-          <a class="btn primary" href="#contato">Falar comigo</a>
-          <a class="btn" href="#contato">LinkedIn</a>
-          <a class="btn" href="#contato">GitHub</a>
+          <v-btn
+            class="btn primary"
+            color="primary"
+            href="#contato"
+            height="48"
+            rounded="pill"
+            variant="flat"
+            :ripple="false"
+          >
+            Falar comigo
+          </v-btn>
+          <v-btn
+            class="btn"
+            :href="$links.linkedin"
+            height="48"
+            rounded="pill"
+            variant="outlined"
+            :ripple="false"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </v-btn>
+          <v-btn
+            class="btn"
+            :href="$links.github"
+            height="48"
+            rounded="pill"
+            variant="outlined"
+            :ripple="false"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </v-btn>
         </div>
       </div>
-    </div>
-  </header>
+    </v-container>
+  </v-sheet>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const links = [
+  { label: "Projetos", href: "#projetos" },
+  { label: "Tecnologias", href: "#tecnologias" },
+  { label: "Experiência", href: "#experiencia" },
+  { label: "Contato", href: "#contato" },
+];
+</script>
 
 <style scoped>
 .wrap {
@@ -57,7 +116,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-.nav .wrap {
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -76,24 +135,30 @@
 .nav-links {
   display: flex;
   gap: 4px;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
   overflow-x: auto;
 }
 
-.nav-links a {
-  display: block;
-  padding: 10px 12px;
-  font-size: 1rem;
+.nav-links li {
+  display: flex;
+}
+
+/* .nav-link.nav-link vence os estilos de tamanho do Vuetify */
+.nav-link.nav-link {
+  padding: 0 12px;
   color: var(--muted);
-  text-decoration: none;
-  border-radius: 8px;
-  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-transform: none;
   transition: color 0.15s, background-color 0.15s;
 }
 
-.nav-links a:hover {
+.nav-link.nav-link:hover {
   color: var(--text);
   background: var(--surface-2);
 }
@@ -104,12 +169,13 @@
   overflow: hidden;
   padding: clamp(48px, 8vw, 96px) 0;
   border-bottom: 1px solid var(--line);
+  color: var(--text);
   background:
     radial-gradient(60% 80% at 100% 0%, var(--glow-blue), transparent 70%),
     radial-gradient(50% 70% at 0% 100%, var(--glow-purple), transparent 70%);
 }
 
-.hero .wrap {
+.hero-inner {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: clamp(24px, 5vw, 64px);
@@ -117,17 +183,15 @@
 }
 
 .photo {
-  width: clamp(120px, 22vw, 240px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  /*padding: 12px;*/
   border: 1px solid var(--line);
-  border-radius: 50%;
   background: var(--surface-2);
-  color: var(--muted);
-  font-size: 1rem;
-  text-align: center;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 h1 {
@@ -159,10 +223,8 @@ h1 {
   margin-top: 28px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
+/* .btn.btn vence os estilos de tamanho do Vuetify */
+.btn.btn {
   padding: 0 22px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -170,22 +232,30 @@ h1 {
   color: var(--text);
   font-size: 1rem;
   font-weight: 500;
-  text-decoration: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-transform: none;
   transition: border-color 0.15s;
 }
 
-.btn:hover {
+.btn.btn:hover {
   border-color: var(--accent);
 }
 
-.btn.primary {
+.btn.btn.primary {
   border-color: var(--accent);
   background: var(--accent);
   color: #04101a;
 }
 
+/* Remove o overlay padrão do Vuetify para manter o hover do design */
+.nav-link.nav-link :deep(.v-btn__overlay),
+.btn.btn :deep(.v-btn__overlay) {
+  opacity: 0;
+}
+
 @media (max-width: 640px) {
-  .hero .wrap {
+  .hero-inner {
     grid-template-columns: 1fr;
   }
 
@@ -195,8 +265,8 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-links a,
-  .btn {
+  .nav-link.nav-link,
+  .btn.btn {
     transition: none;
   }
 }

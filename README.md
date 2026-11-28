@@ -7,6 +7,7 @@ O objetivo é reunir, em uma página só, um resumo profissional, os projetos pu
 ## Estado atual
 
 - Header implementado (navegação + apresentação) em `src/components/SiteHeader.vue`.
+- Vuetify configurado e usado no header, disponível também para as próximas seções.
 - Tema escuro, tipografia e cores centralizados em `src/style.css`.
 - As demais seções ainda serão construídas dentro de `src/Home.vue`.
 
@@ -27,8 +28,10 @@ As cores e fontes do design estão definidas como variáveis CSS em `src/style.c
 - **[TypeScript](https://www.typescriptlang.org/):** tipagem estática no desenvolvimento.
 - **[Vite](https://vite.dev/):** servidor de desenvolvimento e build.
 - **[Vue Router](https://router.vuejs.org/):** gerenciamento de rotas.
+- **[Axios](https://axios-http.com/):** cliente HTTP para consumir APIs, com instâncias configuradas em `src/services/api.ts`.
 - **[Tailwind CSS 4](https://tailwindcss.com/):** disponível para estilização; o header atual usa CSS com variáveis.
-- **[Vuetify](https://vuetifyjs.com/) e [Material Design Icons](https://pictogrammers.com/library/mdi/):** instalados como apoio opcional para componentes e ícones.
+- **[Vuetify](https://vuetifyjs.com/):** biblioteca de componentes de interface, configurada em `src/plugins/vuetify.ts` com tema escuro alinhado ao design.
+- **[Material Design Icons](https://pictogrammers.com/library/mdi/):** ícones disponíveis via `@mdi/font`.
 
 ## Pré-requisitos
 
@@ -81,6 +84,23 @@ Para visualizar localmente a versão compilada:
 npm run preview
 ```
 
+## Consumo de APIs
+
+As instâncias do Axios ficam em `src/services/api.ts`:
+
+- `api`: instância genérica, sem `baseURL` fixa;
+- `githubApi`: aponta para `https://api.github.com`.
+
+Exemplo de uso:
+
+```ts
+import { githubApi } from "../services/api";
+
+const { data } = await githubApi.get("/users/Gustav0Prado/repos");
+```
+
+A API pública do GitHub, sem autenticação, tem limite de 60 requisições por hora por IP.
+
 ## Deploy no GitHub Pages
 
 O deploy é automático: todo push na branch `develop` dispara o workflow `.github/workflows/deploy.yml`, que instala as dependências, roda o build e publica o conteúdo de `dist/` no GitHub Pages.
@@ -104,6 +124,12 @@ Para o deploy funcionar:
 ├── src/
 │   ├── components/
 │   │   └── SiteHeader.vue     # Navegação + apresentação
+│   ├── plugins/
+│   │   └── vuetify.ts         # Configuração do Vuetify e tema escuro
+│   ├── services/
+│   │   └── api.ts             # Instâncias do Axios
+│   ├── types/
+│   │   └── vue.d.ts           # Tipagem de propriedades globais do Vue
 │   ├── App.vue                # Componente raiz
 │   ├── Home.vue               # Página inicial; receberá as próximas seções
 │   ├── main.ts                # Ponto de entrada da aplicação
@@ -121,8 +147,9 @@ Para o deploy funcionar:
 ## Próximos passos
 
 - [x] Header (navegação + apresentação)
-- [ ] Seção de projetos
+- [x] Seção de projetos v1
 - [ ] Seção de tecnologias
 - [ ] Linha do tempo
 - [ ] Seção de contato
 - [ ] Rodapé
+- [ ] Seção de projetos v2
