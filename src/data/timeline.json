@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2025",
+    "title": "Estágio em front-end",
+    "org": "C3SL, UFPR",
+    "description": "Desenvolvimento front-end com Vue.js e TypeScript."
+  },
+  {
+    "date": "2023 a 2024",
+    "title": "Estágio em desenvolvimento",
+    "org": "SSW Sistemas",
+    "description": "Trabalho com Pascal, PostgreSQL e AWS em sistemas para transportadoras."
+  },
+  {
+    "date": "2022 a 2024",
+    "title": "Diretoria executiva",
+    "org": "Ecomp, Empresa Júnior de Computação da UFPR",
+    "description": "Desenvolvimento com PHP/Laravel e gestão de áreas da empresa."
+  },
+  {
+    "date": "2020",
+    "title": "Ingresso na UFPR",
+    "org": "Ínicio do curso",
+    "description": "Após a aprovação no vestibular, inicei o curso de Bacharelado em Ciência da Computação na UFPR."
+  }
+]

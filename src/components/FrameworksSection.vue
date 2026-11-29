@@ -50,22 +50,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
 import { VCard } from 'vuetify/components';
+import json_frameworks from '@/data/frameworks.json';
 
 interface Framework {
     name: string
     description: string
 }
 
-const framework_list = ref<Framework[]>([]);
-const selected_framework = ref<Framework | null>(null);
-
-onMounted(async () => {
-    const response = await fetch(`${import.meta.env.BASE_URL}assets/frameworks.json`);
-    framework_list.value = await response.json();
-    selected_framework.value = framework_list.value[0] ?? null;
-});
+const framework_list: Framework[] = json_frameworks;
+const selected_framework = framework_list[0]
 
 </script>
 
