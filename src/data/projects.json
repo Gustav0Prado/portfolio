@@ -1,0 +1,42 @@
+[
+  {
+    "name": "MusicPort",
+    "description": "Scripts to compare YT Music and Spotify playlists after synchronizing playlists using an external script or server",
+    "url": "https://github.com/Gustav0Prado/MusicPort",
+    "image": "assets/projects/MusicPort.png",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "deploy_docker",
+    "description": "Exemplos para explicação e estudo de Deploy com Nginx e Docker",
+    "url": "https://github.com/Gustav0Prado/deploy_docker",
+    "image": "assets/projects/deploy_docker.png",
+    "languages": [
+      "HTML",
+      "Shell",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "script-docs",
+    "description": "Script em python pra preencher um Docx com dados de uma planilha",
+    "url": "https://github.com/Gustav0Prado/script-docs",
+    "image": "assets/projects/script-docs.png",
+    "languages": [
+      "Python",
+      "Shell"
+    ]
+  },
+  {
+    "name": "BrowserBenchmark",
+    "description": "Python scripts for automated benchmarks in Chromium and Firefox browsers, focusing in CPU and Memory usage",
+    "url": "https://github.com/Gustav0Prado/BrowserBenchmark",
+    "image": "assets/projects/BrowserBenchmark.png",
+    "languages": [
+      "Python",
+      "PowerShell"
+    ]
+  }
+]

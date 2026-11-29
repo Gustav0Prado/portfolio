@@ -16,7 +16,7 @@
                     :src="'assets/icons/' + frm.name.toLowerCase() + '.jpg'"
                     :alt="frm.name"
                     @click="selected_framework = frm"
-                    :class="{ 'outline-2 outline-accent opacity-100': selected_framework?.name === frm.name }"
+                    :class="{ 'outline-2 outline-accent opacity-100': selected_framework.name === frm.name }"
                     class="justify-self-center w-25 md:w-30 xl:w-28 aspect-square rounded-2xl object-cover cursor-pointer hover:outline-2 hover:outline-accent opacity-30 duration-700"
                     tabindex="0"
                 >
@@ -24,7 +24,7 @@
 
             <!-- Card com texto -->
             <div class="relative shrink-0 h-72 xl:h-auto xl:flex-1 xl:min-w-0">
-                 <v-card class="absolute inset-0 overflow-y-auto scroll-visible p-8 border border-solid border-line rounded-2xl">
+                 <v-card class="absolute inset-0 overflow-y-auto scroll-visible p-4 border border-solid border-line rounded-2xl">
                     <Transition
                         enter-active-class="transition-opacity duration-150"
                         enter-from-class="opacity-0"
@@ -35,12 +35,12 @@
                         mode="out-in"
                     >
                         <h3 :key="selected_framework?.name" class="mb-3">
-                            {{ selected_framework?.name }}
+                            {{ selected_framework.name }}
                         </h3>
                     </Transition>
 
                     <p class="text-muted text-small leading-relaxed">
-                        {{ selected_framework?.description }}
+                        {{ selected_framework.description }}
                     </p>
                  </v-card>
             </div>
@@ -50,6 +50,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { VCard } from 'vuetify/components';
 import json_frameworks from '@/data/frameworks.json';
 
@@ -59,7 +60,7 @@ interface Framework {
 }
 
 const framework_list: Framework[] = json_frameworks;
-const selected_framework = framework_list[0]
+const selected_framework = ref(framework_list[0]);
 
 </script>
 

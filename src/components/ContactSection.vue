@@ -11,15 +11,15 @@
                     </h2>
 
                     <div class="text-small font-medium flex flex-col sm:flex-row gap-2 justify-center w-fit mx-auto">
-                        <v-btn class="bg-primary rounded-3xl" :href="'mailto:' + $links.email"> E-mail </v-btn>
-                        <v-btn class="border border-line rounded-3xl bg-surface" :href="$links.linkedin" target="_blank"> Linkedin </v-btn>
-                        <v-btn class="border border-line rounded-3xl bg-surface" :href="$links.github" target="_blank"> Github </v-btn>
+                        <v-btn class="bg-primary rounded-3xl" :href="'mailto:' + links.email"> E-mail </v-btn>
+                        <v-btn class="border border-line rounded-3xl bg-surface" :href=links.linkedin target="_blank"> Linkedin </v-btn>
+                        <v-btn class="border border-line rounded-3xl bg-surface" :href=links.github target="_blank"> Github </v-btn>
                     </div>
                 </div>
             </v-container>
         </div>
 
-        <!-- Contato + Frase -->
+        <!-- Linha separadora -->
         <div class="w-full border-b border-line"></div>
 
         <!-- Rodapé -->
@@ -29,14 +29,17 @@
             </v-container>
         </footer>
     </div>
-
-
-
-
-
 </template>
 
 <script setup lang="ts">
-import { VContainer } from 'vuetify/components';
+import links_json from '@/data/links.json';
+
+interface Links {
+  email: string,
+  github: string,
+  linkedin: string
+}
+
+const links: Links = links_json;
 
 </script>

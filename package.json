@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "fetch-repos": "node scripts/fetch-repos.mjs",
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "npm run fetch-repos && vue-tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

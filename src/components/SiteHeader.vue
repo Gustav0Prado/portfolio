@@ -20,7 +20,7 @@
       <ul
         class="m-0 flex min-w-0 list-none gap-1 overflow-x-auto p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <li v-for="link in links" :key="link.href" class="flex">
+        <li v-for="link in redir" :key="link.href" class="flex">
           <v-btn
             :href="link.href"
             class="px-3 text-small font-normal normal-case tracking-normal text-muted indent-0 transition-colors motion-reduce:transition-none hover:bg-surface-2 hover:text-text [&_.v-btn\_\_overlay]:opacity-0"
@@ -87,7 +87,7 @@
             </v-btn>
             <v-btn
               class="rounded-full border-[1px] border-line bg-surface px-[22px] text-small font-medium normal-case tracking-normal text-text indent-0 transition-colors motion-reduce:transition-none hover:border-accent [&_.v-btn\_\_overlay]:opacity-0"
-              :href="$links.linkedin"
+              :href="links.linkedin"
               height="48"
               variant="outlined"
               :ripple="false"
@@ -98,7 +98,7 @@
             </v-btn>
             <v-btn
               class="rounded-full border-[1px] border-line bg-surface px-[22px] text-small font-medium normal-case tracking-normal text-text indent-0 transition-colors motion-reduce:transition-none hover:border-accent [&_.v-btn\_\_overlay]:opacity-0"
-              :href="$links.github"
+              :href="links.github"
               height="48"
               variant="outlined"
               :ripple="false"
@@ -115,7 +115,17 @@
 </template>
 
 <script setup lang="ts">
-const links = [
+import links_json from '@/data/links.json';
+
+interface Links {
+  email: string,
+  github: string,
+  linkedin: string
+}
+
+const links: Links = links_json;
+
+const redir = [
   { label: "Projetos", href: "#projetos" },
   { label: "Tecnologias", href: "#tecnologias" },
   { label: "Experiência", href: "#experiencia" },
