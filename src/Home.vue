@@ -4,6 +4,7 @@
   <main>
     <ProjectsSection />
     <FrameworksSection />
+    <TimelineSection />
     <ContactSection />
   </main>
 </template>
@@ -13,5 +14,6 @@ import SiteHeader from "./components/SiteHeader.vue";
 import ProjectsSection from "./components/ProjectsSection.vue"
 import FrameworksSection from "./components/FrameworksSection.vue";
 import ContactSection from "./components/ContactSection.vue";
+import TimelineSection from "./components/TimelineSection.vue";
 
 </script>
