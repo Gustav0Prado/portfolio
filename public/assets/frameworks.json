@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Laravel",
+    "description": "Laravel é um framework PHP utilizado para o desenvolvimento de aplicações web, oferecendo uma estrutura robusta e organizada para a criação de APIs e sistemas completos. Possui recursos integrados para autenticação, gerenciamento de banco de dados, rotas, filas e processamento de tarefas, facilitando o desenvolvimento e a manutenção de aplicações."
+  },
+  {
+    "name": "VueJS",
+    "description": "Vue.js é um framework JavaScript progressivo utilizado para construir interfaces de usuário e aplicações web interativas. Sua arquitetura baseada em componentes permite desenvolver interfaces reutilizáveis e organizadas, enquanto sua reatividade facilita a atualização dinâmica dos elementos da página conforme os dados são modificados."
+  },
+  {
+    "name": "PHP",
+    "description": "PHP é uma linguagem de programação amplamente utilizada no desenvolvimento web, especialmente na criação de aplicações executadas no servidor. Permite trabalhar com bancos de dados, processamento de formulários, gerenciamento de sessões e construção de APIs, sendo uma tecnologia versátil para desenvolver sistemas dinâmicos e aplicações de diferentes complexidades."
+  },
+  {
+    "name": "TypeScript",
+    "description": "TypeScript é uma linguagem baseada em JavaScript que adiciona um sistema de tipagem estática ao desenvolvimento. Seus recursos permitem identificar possíveis erros durante a implementação, melhorar a organização do código e facilitar a manutenção de projetos maiores. Também oferece integração com ferramentas e frameworks modernos do ecossistema JavaScript."
+  },
+  {
+    "name": "PostgreSQL",
+    "description": "PostgreSQL é um sistema gerenciador de banco de dados relacional de código aberto, reconhecido por sua confiabilidade, desempenho e conformidade com padrões SQL. Oferece suporte a consultas complexas, relacionamentos, transações, índices e tipos de dados avançados, sendo adequado tanto para aplicações de pequeno porte quanto para sistemas de grande escala."
+  },
+  {
+    "name": "AWS",
+    "description": "Amazon Web Services (AWS) é uma plataforma de computação em nuvem que disponibiliza diversos serviços para hospedagem, armazenamento, processamento e gerenciamento de aplicações. Permite construir infraestruturas escaláveis e distribuídas utilizando recursos sob demanda, reduzindo a necessidade de manter servidores físicos e facilitando a implantação de sistemas."
+  },
+  {
+    "name": "Docker",
+    "description": "Docker é uma plataforma de conteinerização que permite empacotar aplicações e suas dependências em ambientes isolados e portáveis. Seus contêineres ajudam a garantir consistência entre ambientes de desenvolvimento, testes e produção, simplificando a configuração, distribuição e implantação de aplicações em diferentes infraestruturas."
+  },
+  {
+    "name": "Linux",
+    "description": "Linux é uma família de sistemas operacionais de código aberto baseada no kernel Linux, amplamente utilizada em servidores, computadores pessoais e ambientes de computação em nuvem. Oferece flexibilidade, estabilidade e amplo controle sobre o sistema, além de ferramentas poderosas para administração, automação, desenvolvimento de software e gerenciamento de infraestrutura."
+  }
+]
