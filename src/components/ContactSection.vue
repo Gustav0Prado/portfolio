@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <section id="contato">
         <div class="bg-surface-2 py-10">
             <v-container class="flex flex-col md:flex-row gap-6 justify-between">
                 <h2 class="flex-1">
@@ -28,7 +28,7 @@
                 Gustavo do Prado Silva, Curitiba, PR
             </v-container>
         </footer>
-    </div>
+    </section>
 </template>
 
 <script setup lang="ts">

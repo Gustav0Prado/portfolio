@@ -2,10 +2,10 @@
   <SiteHeader />
 
   <main>
-    <ProjectsSection />
-    <FrameworksSection />
-    <TimelineSection />
-    <ContactSection />
+    <ProjectsSection/>
+    <FrameworksSection/>
+    <TimelineSection/>
+    <ContactSection/>
   </main>
 </template>
 
