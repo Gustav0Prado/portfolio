@@ -143,13 +143,3 @@ Para o deploy funcionar:
 ├── vite.config.ts             # Configuração do Vite
 └── tailwind.config.js         # Configuração do Tailwind CSS
 ```
-
-## Próximos passos
-
-- [x] Header (navegação + apresentação)
-- [x] Seção de projetos v1
-- [ ] Seção de tecnologias
-- [ ] Linha do tempo
-- [ ] Seção de contato
-- [ ] Rodapé
-- [ ] Seção de projetos v2
