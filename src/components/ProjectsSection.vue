@@ -20,8 +20,10 @@
             <v-card
                 v-for="project in $projects"
                 :key="project.name"
-                class="flex flex-col gap-3 border border-line border-solid rounded-2xl overflow-hidden opacity-70 group hover:opacity-100 cursor-pointer focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+                class="flex flex-col gap-3 border border-line border-solid rounded-2xl overflow-hidden opacity-70 group hover:opacity-100 focus:opacity-100 cursor-pointer focus:outline-2 focus:outline-offset-2 focus:outline-accent"
                 tabindex="0"
+                @mouseleave="$event.target.blur()"
+                @click="$event.target.focus()"
             >
                 <div
                     class="grid aspect-video place-items-center bg-surface-2 text-small text-muted border-b border-line"
