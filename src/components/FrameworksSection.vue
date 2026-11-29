@@ -1,105 +1,93 @@
 <template>
     <v-container class="flex flex-col gap-6 py-10">
         <!-- Título e subtítulo -->
-        <div class="flex flex-row justify-between items-end">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end">
             <h2> Tecnologias </h2>
             <p class="text-small text-muted"> Toque em uma para ver como eu uso </p>
         </div>
 
         <!-- Grid de cards e card com o texto -->
-        <div class="flex flex-col xl:flex-row justify-between gap-6">
+        <div class="flex flex-col xl:flex-row gap-6 items-stretch">
             <!-- Cards dos frameworks -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <v-card
-                    v-for="(frm, index) in framework_list"
+            <div class="grid grid-cols-3 md:grid-cols-4 gap-4 w-full xl:w-[600px]">
+                <img
+                    v-for="frm in framework_list"
                     :key="frm.name"
+                    :src="'assets/icons/' + frm.name.toLowerCase() + '.jpg'"
+                    :alt="frm.name"
                     @click="selected_framework = frm"
-                    :ref="index === 0
-                        ? (el) => (el as ComponentPublicInstance)?.$el?.focus()
-                        : undefined"
-                    :class="{ 'bg-surface-2 outline-2 outline-accent': selected_framework.name === frm.name }"
-                    class="grid text-center items-center aspect-square p-2 rounded-2xl border border-line border-solid font-medium text-small font-sans hover:cursor-pointer hover:border-accent"
+                    :class="{ 'outline-2 outline-accent opacity-100': selected_framework?.name === frm.name }"
+                    class="justify-self-center w-25 md:w-30 xl:w-28 aspect-square rounded-2xl object-cover cursor-pointer hover:outline-2 hover:outline-accent opacity-30 duration-700"
                     tabindex="0"
                 >
-                    {{ frm.name }}
-                </v-card>
             </div>
 
             <!-- Card com texto -->
-            <v-card class="flex-1 p-8 border border-solid border-line rounded-2xl">
-                <!-- Nome do Framework -->
-                <h3 class="mb-3">
-                    {{ selected_framework?.name }}
-                </h3>
+            <div class="relative shrink-0 h-72 xl:h-auto xl:flex-1 xl:min-w-0">
+                 <v-card class="absolute inset-0 overflow-y-auto scroll-visible p-8 border border-solid border-line rounded-2xl">
+                    <Transition
+                        enter-active-class="transition-opacity duration-150"
+                        enter-from-class="opacity-0"
+                        enter-to-class="opacity-100"
+                        leave-active-class="transition-opacity duration-150"
+                        leave-from-class="opacity-100"
+                        leave-to-class="opacity-0"
+                        mode="out-in"
+                    >
+                        <h3 :key="selected_framework?.name" class="mb-3">
+                            {{ selected_framework?.name }}
+                        </h3>
+                    </Transition>
 
-                <!-- Texto sobre -->
-                <p class="text-muted">
-                    {{ selected_framework?.description }}
-                </p>
-            </v-card>
+                    <p class="text-muted text-small leading-relaxed">
+                        {{ selected_framework?.description }}
+                    </p>
+                 </v-card>
+            </div>
         </div>
     </v-container>
+    <div class="w-full border-b border-line"></div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { VCard } from 'vuetify/components';
-import type { ComponentPublicInstance } from 'vue';
 
 interface Framework {
     name: string
     description: string
-    icon: string
 }
 
-const framework_list: Framework[] = [
-  {
-    name: "Laravel",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "VueJS",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "PHP",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "TypeScript",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "PostgreSQL",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "AWS",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "Docker",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  },
-  {
-    name: "Linux",
-    icon: "none",
-    description: "Lorem ipsum bla bla bla"
-  }
-];
+const framework_list = ref<Framework[]>([]);
+const selected_framework = ref<Framework | null>(null);
 
-const selected_framework = ref<Framework>(framework_list[0])
-
-onMounted(() => {
-    selected_framework.value?.$el?.focus()
-})
+onMounted(async () => {
+    const response = await fetch(`${import.meta.env.BASE_URL}assets/frameworks.json`);
+    framework_list.value = await response.json();
+    selected_framework.value = framework_list.value[0] ?? null;
+});
 
 </script>
+
+<style lang="css">
+
+.scroll-visible::-webkit-scrollbar {
+    width: 8px;
+}
+.scroll-visible::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scroll-visible::-webkit-scrollbar-thumb {
+    background: var(--color-line); /* ou qualquer cor do seu tema */
+    border-radius: 9999px;
+}
+
+/* Firefox (não suporta ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+    .scroll-visible {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line) transparent;
+    }
+}
+
+</style>
